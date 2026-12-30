@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "financial"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

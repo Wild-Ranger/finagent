@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinAgent AI: EMI, SIP and compound interest</title>
+<link rel="stylesheet" href="assistant.css"><link rel="stylesheet" href="styles.css">
+<script type="module" src="script.js"></script><script type="module" src="site.js"></script>
+</head>
+<body>
+<header><span class="logo">F</span><strong>FinAgent AI</strong><span class="pill green">agentic edition</span><span class="pill" id="ai-state" role="status">Connecting the assistant…</span></header>
+<main>
+<div class="hero">
+<h1>Money sums you can check, <em>before you commit.</em></h1>
+<p>Work out loan EMIs, SIP growth and compound interest. The calculators run in your browser. If you use the assistant, your messages and its results go to the AI provider you choose.</p>
+</div>
+<div class="workspace">
+<section class="card" aria-labelledby="calc-heading">
+<h2 id="calc-heading">Your numbers</h2>
+<div class="tabs"><button type="button" data-tab="emi" aria-pressed="true">EMI</button><button type="button" data-tab="sip" aria-pressed="false">SIP</button><button type="button" data-tab="ci" aria-pressed="false">Compound interest</button></div>
+<div id="panel-emi">
+<form id="emi-form" novalidate>
+<label>Loan amount (₹)<input id="principal" type="number" inputmode="decimal" value="1000000"></label>
+<label>Annual interest rate (%)<input id="rate" type="number" inputmode="decimal" step="0.01" value="10"></label>
+<label>Tenure (months)<input id="months" type="number" inputmode="numeric" value="120"></label>
+<button class="primary">Calculate EMI</button>
+</form>
+<div class="samples">or try a sample:
+<button type="button" data-sample="5000000,8.5,240">Home loan</button>
+<button type="button" data-sample="800000,9.5,60">Car loan</button>
+<button type="button" data-sample="300000,13,36">Personal loan</button>
+</div>
+<p id="error" role="alert"></p>
+<div id="result" hidden>
+<p>Monthly EMI <output id="emi"></output></p>
+<p>Total interest <span id="interest"></span><br>Total repayment <span id="total"></span></p>
+<details><summary>Repayment schedule</summary><div class="scroll"><table><thead><tr><th>Month</th><th>Principal</th><th>Interest</th><th>Balance</th></tr></thead><tbody id="rows"></tbody></table></div></details>
+</div>
+</div>
+<div id="panel-sip" hidden><form id="sip-form" novalidate>
+<label>Monthly investment (₹)<input id="sip-monthly" type="number" step="any" value="10000"></label>
+<label>Expected annual return (%)<input id="sip-rate" type="number" step="any" value="12"></label>
+<label>Duration (years)<input id="sip-years" type="number" step="any" value="10"></label>
+<button class="primary">Calculate SIP</button></form>
+<p id="sip-error" role="alert"></p><div id="sip-result" hidden><p>Estimated final value <output id="sip-value"></output></p><p>You invest <span id="sip-invested"></span><br>Estimated returns <span id="sip-returns"></span></p><p class="note">Assumes a steady return and payment at the start of each month. Real returns vary.</p></div></div>
+<div id="panel-ci" hidden><form id="ci-form" novalidate>
+<label>Principal (₹)<input id="ci-principal" type="number" step="any" value="100000"></label>
+<label>Annual interest rate (%)<input id="ci-rate" type="number" step="any" value="8"></label>
+<label>Duration (years)<input id="ci-years" type="number" step="any" value="5"></label>
+<label>Compounded<select id="ci-times"><option value="1">Yearly</option><option value="2">Half-yearly</option><option value="4">Quarterly</option><option value="12">Monthly</option><option value="365">Daily</option></select></label>
+<button class="primary">Calculate interest</button></form>
+<p id="ci-error" role="alert"></p><div id="ci-result" hidden><p>Final amount <output id="ci-amount"></output></p><p>Interest earned <span id="ci-interest"></span></p></div></div>
+</section>
+<section id="assistant" class="assistant card" aria-labelledby="assistant-heading">
+<h2 id="assistant-heading">Ask FinAgent</h2>
+<p>Ask about an EMI, a SIP or compound interest. Don't type account numbers, PAN or Aadhaar.</p>
+<p id="assistant-status" role="status">Connecting the assistant… The calculators work without it.</p>
+<div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><details class="agents" open><summary>Agents working for you</summary><div data-ns-slot="agents"></div></details></div><div data-ns-slot="settings"></div></div>
+</section>
+</div>
+<div class="features">
+<div><h3>Open agentic website</h3><p>This site publishes its <a href="agent-manifest.json">agent manifest</a> and <a href="financial.network.json">network</a>, so other agentic sites can read them.</p></div>
+<div><h3>Privacy by construction</h3><p>No database or accounts. Your AI key is saved in this browser, so use one with a spending limit.</p></div>
+<div><h3>Client-side calculation</h3><p>Every calculator figure comes from JavaScript in your browser. The AI model itself runs at your chosen provider.</p></div>
+</div>
+<p class="disclaimer">Estimates only, not financial advice. Your lender's figures may differ.</p>
+</main>
+<script>
+document.querySelectorAll("[data-sample]").forEach((b) => b.addEventListener("click", () => {
+  const [p, r, m] = b.dataset.sample.split(",");
+  principal.value = p; rate.value = r; months.value = m;
+  document.querySelector("#emi-form").requestSubmit();
+}));
+const app = document.querySelector("#agent-app"), line = document.querySelector("#assistant-status"), pill = document.querySelector("#ai-state");
+const showState = () => {
+  const head = app.querySelector('[data-ns-slot="header"]').textContent;
+  const text = /could not load/.test(line.textContent) ? "Assistant unavailable"
+    : /API key required/.test(head) ? "No AI key yet · add yours below"
+    : head.trim() ? "Assistant ready" : "Connecting the assistant…";
+  if (pill.textContent !== text) pill.textContent = text;
+};
+for (const el of [app, line]) new MutationObserver(showState).observe(el, { subtree: true, childList: true, characterData: true, attributes: true });
+</script>
+</body>
+</html>

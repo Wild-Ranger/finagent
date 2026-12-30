@@ -1,0 +1,76 @@
+{
+  "brand": "FinAgent AI Assistant",
+  "networks": [
+    {
+      "name": "financial",
+      "front_man": "front_man",
+      "hocon": "./financial.network.json",
+      "description": "Calculate loan EMIs, SIP growth and compound interest.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "What is the EMI on 10 lakh at 10% for 10 years?",
+        "What could a SIP of 10,000 a month at 12% grow to in 10 years?",
+        "Can you invest money for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "financial",
+    "front_man": "front_man",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0b5c75"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "financial",
+        "front_man": "front_man",
+        "aliases": [
+          "financial",
+          "front_man"
+        ],
+        "url": "financial"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "calculate_emi",
+      "calculate_sip",
+      "calculate_compound_interest"
+    ]
+  }
+}

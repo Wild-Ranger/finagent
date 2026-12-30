@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "financial",
+      "front_man": "front_man",
+      "aliases": [
+        "financial",
+        "front_man"
+      ],
+      "url": "financial"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
