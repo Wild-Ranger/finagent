@@ -28,6 +28,7 @@ async function pdfText(file) {
 
 function clear(message = "") {
   summary = null;
+  document.dispatchEvent(new CustomEvent("doc-summary"));
   $("#doc-share").checked = false;
   $("#doc-result").hidden = true;
   $("#doc-output").textContent = "";
@@ -48,6 +49,7 @@ $("#doc-file").addEventListener("change", async (event) => {
     if (!result.ok) return clear(result.reason);
     clear();
     summary = result;
+    document.dispatchEvent(new CustomEvent("doc-summary", { detail: result }));
     $("#doc-output").textContent = JSON.stringify(result.fields ?? (({ ok, kind, ...rest }) => rest)(result), null, 2);
     $("#doc-result").hidden = false;
   } catch (error) {

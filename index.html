@@ -4,19 +4,18 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FinAgent AI: EMI, SIP, interest and GST</title>
 <link rel="stylesheet" href="assistant.css"><link rel="stylesheet" href="styles.css">
-<script type="module" src="script.js"></script><script type="module" src="documents/upload.js"></script><script type="module" src="site.js"></script>
+<script type="module" src="script.js"></script><script type="module" src="documents/upload.js"></script><script type="module" src="dashboard.js"></script><script type="module" src="site.js"></script>
 </head>
 <body>
 <header><span class="logo">F</span><strong>FinAgent AI</strong><span class="pill green">agentic edition</span><span class="pill" id="ai-state" role="status">Connecting the assistant…</span></header>
+<div class="shell"><nav class="side" aria-label="Sections"><a href="#dashboard">Dashboard</a><a href="#calculators">Calculators</a><a href="#insights">Insights</a><a href="#documents">Documents</a><a href="#assistant">Assistant</a></nav>
 <main>
-<div class="hero">
-<h1>Money sums you can check, <em>before you commit.</em></h1>
-<p>Work out loan EMIs, SIP growth, compound interest, GST and income tax. The calculators run in your browser. If you use the assistant, your messages and its results go to the AI provider you choose.</p>
-</div>
+<div class="hero" id="dashboard"><h1>Your money, <em>at a glance.</em></h1><p>Figures from the current calculator inputs. Change them and recalculate.</p></div>
+<div class="tiles"><div class="tile t0"><span>Loan EMI</span><strong id="tile-emi">–</strong></div><div class="tile t1"><span>SIP value</span><strong id="tile-sip">–</strong></div><div class="tile t2"><span>GST total</span><strong id="tile-gst">–</strong></div><div class="tile t3"><span>Income tax</span><strong id="tile-tax">–</strong></div></div>
 <div class="workspace">
-<section class="card" aria-labelledby="calc-heading">
+<section id="calculators" class="card" aria-labelledby="calc-heading">
 <h2 id="calc-heading">Your numbers</h2>
-<div class="tabs"><button type="button" data-tab="emi" aria-pressed="true">EMI</button><button type="button" data-tab="sip" aria-pressed="false">SIP</button><button type="button" data-tab="ci" aria-pressed="false">Compound interest</button><button type="button" data-tab="gst" aria-pressed="false">GST</button><button type="button" data-tab="tax" aria-pressed="false">Income tax</button><button type="button" data-tab="doc" aria-pressed="false">Upload PDF / CSV</button></div>
+<div class="tabs"><button type="button" data-tab="emi" aria-pressed="true">EMI</button><button type="button" data-tab="sip" aria-pressed="false">SIP</button><button type="button" data-tab="ci" aria-pressed="false">Compound interest</button><button type="button" data-tab="gst" aria-pressed="false">GST</button><button type="button" data-tab="tax" aria-pressed="false">Income tax</button></div>
 <div id="panel-emi">
 <form id="emi-form" novalidate>
 <label>Loan amount (₹)<input id="principal" type="number" inputmode="decimal" value="1000000"></label>
@@ -65,14 +64,15 @@
 <label>Deductions, old regime only, excluding standard deduction (₹)<input id="tax-deductions" type="number" step="any" value="0"></label>
 <button class="primary">Estimate tax</button></form>
 <p id="tax-error" role="alert"></p><div id="tax-result" hidden><p>Estimated tax <output id="tax-total"></output></p><p>Standard deduction <span id="tax-standardDeduction"></span><br>Taxable income <span id="tax-taxable"></span><br>Tax after rebate <span id="tax-slabTax"></span><br>Surcharge <span id="tax-surcharge"></span><br>Cess (4%) <span id="tax-cess"></span><br></p><p>In the <span id="tax-othername"></span> regime: <span id="tax-otherTotal"></span></p><p class="note" id="tax-law"></p><p class="note">For resident individuals. Excludes capital gains and other special-rate income, TDS, interest and late fees. Not tax advice.</p></div></div>
-<div id="panel-doc" hidden>
+</section>
+<div id="insights" class="charts"><section class="card"><h2>Loan repayment</h2><div id="chart-loan"></div></section><section class="card"><h2>Investment growth</h2><div id="chart-sip"></div></section><section class="card"><h2>GST breakdown</h2><div id="chart-gst"></div></section><section class="card"><h2>Monthly spending</h2><div id="chart-spend">Upload a transaction CSV to see monthly spending.</div></section></div>
+<section id="documents" class="card upload"><h2>Quick upload</h2>
 <p>Read a loan statement, GST invoice or transaction CSV. The file is read in your browser and isn't uploaded.</p>
 <label>PDF or CSV, up to 5 MB<input id="doc-file" type="file" accept=".pdf,.csv"></label>
 <p id="doc-error" role="alert"></p>
 <div id="doc-result" hidden><h3>Figures found</h3><p class="note">Check these against your document.</p><pre id="doc-output" class="scroll"></pre>
 <label class="check"><input id="doc-share" type="checkbox"> Let the assistant read these figures. They go to your AI provider when you ask about them.</label>
 <button type="button" id="doc-clear" class="primary">Clear document</button></div>
-</div>
 </section>
 <section id="assistant" class="assistant card" aria-labelledby="assistant-heading">
 <h2 id="assistant-heading">Ask FinAgent</h2>
@@ -81,13 +81,8 @@
 <div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><details class="agents" open><summary>Agents working for you</summary><div data-ns-slot="agents"></div></details></div><div data-ns-slot="settings"></div></div>
 </section>
 </div>
-<div class="features">
-<div><h3>Open agentic website</h3><p>This site publishes its <a href="agent-manifest.json">agent manifest</a> and <a href="financial.network.json">network</a>, so other agentic sites can read them.</p></div>
-<div><h3>Privacy by construction</h3><p>No database or accounts. Your AI key is saved in this browser, so use one with a spending limit.</p></div>
-<div><h3>Client-side calculation</h3><p>Every calculator figure comes from JavaScript in your browser. The AI model itself runs at your chosen provider.</p></div>
-</div>
-<p class="disclaimer">Estimates only, not financial advice. Your lender's figures may differ.</p>
-</main>
+<footer><div><strong>FinAgent AI</strong><p>Privacy-first financial calculators and document analysis. Files are read in your browser, and the assistant gets the extracted figures only if you allow it.</p></div><div><strong>Quick Links</strong><a href="#dashboard">Dashboard</a><a href="#calculators">EMI, SIP, GST &amp; Tax Calculators</a><a href="#assistant">Agent Network</a><a href="agent-manifest.json">agent-manifest.json</a><a href="financial.network.json">financial.network.json</a></div><div><strong>Resources &amp; Privacy</strong><a href="#assistant">AI Model Settings</a><a href="https://aistudio.google.com/apikey">Google AI Studio ↗</a></div><div class="legal"><span>© 2026 FinAgent AI. All rights reserved.</span><span>General information only, not legal, tax or financial advice. Sample values are made up.</span></div></footer>
+</main></div>
 <script>
 document.querySelectorAll("[data-sample]").forEach((b) => b.addEventListener("click", () => {
   const [p, r, m] = b.dataset.sample.split(",");
