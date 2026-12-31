@@ -13,7 +13,7 @@ export class AssistantMount {
   /**
    * The first chat message once the visitor has a key: what the assistant can do here.
    */
-  static GREETING = "I can work out loan EMIs, SIP growth, compound interest and GST.";
+  static GREETING = "I can work out loan EMIs, SIP growth, compound interest, GST and income tax.";
 
   /**
    * The confirmation dialog's words for each irreversible action. Name each button after

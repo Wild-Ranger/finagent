@@ -6,7 +6,7 @@ let latest = 0;
 const $ = (s) => document.querySelector(s);
 
 export const sharedSummary = () =>
-  summary && $("#doc-share").checked ? summary : { ok: false, reason: "No document is shared. Ask the visitor to upload one on the Documents tab and tick the sharing box." };
+  summary && $("#doc-share").checked ? summary : { ok: false, reason: "No document is shared. Ask the visitor to upload one under Quick upload and tick the sharing box." };
 
 async function pdfText(file) {
   const pdfjs = await import("../vendor/pdfjs/pdf.min.mjs");
