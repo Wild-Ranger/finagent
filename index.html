@@ -4,11 +4,11 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FinAgent AI: EMI, SIP, interest and GST</title>
 <link rel="stylesheet" href="assistant.css"><link rel="stylesheet" href="styles.css">
-<script type="module" src="script.js"></script><script type="module" src="documents/upload.js"></script><script type="module" src="dashboard.js"></script><script type="module" src="report.js"></script><script type="module" src="site.js"></script>
+<script type="module" src="script.js"></script><script type="module" src="documents/upload.js"></script><script type="module" src="dashboard.js"></script><script type="module" src="report.js"></script><script type="module" src="settings.js"></script><script type="module" src="site.js"></script>
 </head>
 <body>
 <header><span class="logo">F</span><strong>FinAgent AI</strong><span class="pill green">agentic edition</span><span class="pill" id="ai-state" role="status">Connecting the assistant…</span></header>
-<div class="shell"><nav class="side" aria-label="Sections"><a href="#dashboard">Dashboard</a><a href="#calculators">Calculators</a><a href="#insights">Insights</a><a href="#documents">Documents</a><a href="#reports">Reports</a><a href="#assistant">Assistant</a></nav>
+<div class="shell"><nav class="side" aria-label="Sections"><a href="#dashboard">Dashboard</a><a href="#calculators">Calculators</a><a href="#insights">Insights</a><a href="#documents">Documents</a><a href="#reports">Reports</a><a href="#assistant">Assistant</a><a href="#network">Agent network</a><a href="#settings">Settings</a></nav>
 <main>
 <div class="hero" id="dashboard"><h1>Your money, <em>at a glance.</em></h1><p>Figures from the current calculator inputs. Change them and recalculate.</p></div>
 <div class="tiles"><div class="tile t0"><span>Loan EMI</span><strong id="tile-emi">–</strong></div><div class="tile t1"><span>SIP value</span><strong id="tile-sip">–</strong></div><div class="tile t2"><span>GST total</span><strong id="tile-gst">–</strong></div><div class="tile t3"><span>Income tax</span><strong id="tile-tax">–</strong></div></div>
@@ -75,6 +75,12 @@
 <label class="check"><input id="doc-share" type="checkbox"> Let the assistant read these figures. They go to your AI provider when you ask about them.</label>
 <button type="button" id="doc-clear" class="primary">Clear document</button></div>
 </section>
+<section id="network" class="card"><h2>Agent network</h2><p>Assistant: <strong id="net-state"></strong></p><div id="agents" class="agent-list">Loading agents…</div>
+<p class="note">External sites: this site publishes its agent files, but lists no partner sites and shares none of its calculator or document actions with them. A public MCP or A2A server would need a backend.</p></section>
+<section id="settings" class="card"><h2>Settings</h2><h3>What the assistant may use</h3><div id="permissions"></div>
+<h3>AI model</h3><p><a href="#assistant">Choose your provider and default model</a> in AI model settings inside the assistant card. Automatic switching between providers isn't available.</p>
+<h3>Privacy and cleanup</h3><p>Files stay in your browser. Chat messages and any figures the assistant reads go to your AI provider.</p>
+<button type="button" id="cleanup" class="primary">Clear this session</button><p class="note">This doesn't remove a saved AI key or data already sent to your provider. To remove the key, clear this site's data in your browser.</p></section>
 <section id="assistant" class="assistant card" aria-labelledby="assistant-heading">
 <h2 id="assistant-heading">Ask FinAgent</h2>
 <p>Ask about an EMI, a SIP, interest or GST. Don't type account numbers, PAN or Aadhaar.</p>
@@ -82,7 +88,7 @@
 <div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><details class="agents" open><summary>Agents working for you</summary><div data-ns-slot="agents"></div></details></div><div data-ns-slot="settings"></div></div>
 </section>
 </div>
-<footer><div><strong>FinAgent AI</strong><p>Privacy-first financial calculators and document analysis. Files are read in your browser, and the assistant gets the extracted figures only if you allow it.</p></div><div><strong>Quick Links</strong><a href="#dashboard">Dashboard</a><a href="#calculators">EMI, SIP, GST &amp; Tax Calculators</a><a href="#assistant">Agent Network</a><a href="agent-manifest.json">agent-manifest.json</a><a href="financial.network.json">financial.network.json</a></div><div><strong>Resources &amp; Privacy</strong><a href="#assistant">AI Model Settings</a><a href="https://aistudio.google.com/apikey">Google AI Studio ↗</a></div><div class="legal"><span>© 2026 FinAgent AI. All rights reserved.</span><span>General information only, not legal, tax or financial advice. Sample values are made up.</span></div></footer>
+<footer><div><strong>FinAgent AI</strong><p>Privacy-first financial calculators and document analysis. Files are read in your browser, and the assistant gets the extracted figures only if you allow it.</p></div><div><strong>Quick Links</strong><a href="#dashboard">Dashboard</a><a href="#calculators">EMI, SIP, GST &amp; Tax Calculators</a><a href="#network">Agent Network</a><a href="agent-manifest.json">agent-manifest.json</a><a href="financial.network.json">financial.network.json</a></div><div><strong>Resources &amp; Privacy</strong><a href="#assistant">AI Model Settings</a><a href="https://aistudio.google.com/apikey">Google AI Studio ↗</a></div><div class="legal"><span>© 2026 FinAgent AI. All rights reserved.</span><span>General information only, not legal, tax or financial advice. Sample values are made up.</span></div></footer>
 </main></div>
 <script>
 document.querySelectorAll("[data-sample]").forEach((b) => b.addEventListener("click", () => {

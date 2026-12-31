@@ -73,3 +73,8 @@ section,.hero{scroll-margin-top:1rem}
 #reports{margin-bottom:1.75rem}
 #report{display:none}
 @media print{body>*:not(#report){display:none!important}#report{display:block;color:#000}body{background:#fff}#report table{text-align:left}}
+#network,#settings{margin-bottom:1.75rem}
+.agent-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.75rem}
+.agent-list>div{border:1px solid var(--line);border-radius:14px;padding:.75rem 1rem;overflow-wrap:anywhere}
+.agent-list p{margin:.25rem 0;font-size:.85rem;color:var(--muted)}
+@media (max-width:860px){.side{grid-auto-columns:max-content}}

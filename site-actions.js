@@ -1,3 +1,4 @@
+import { blocked } from "./permissions.js";
 import { calculateTax } from "./calculators/tax.js";
 import { calculateGst } from "./calculators/gst.js";
 import { calculateSip } from "./calculators/sip.js";
@@ -11,7 +12,12 @@ function simple(actions, name, description, fields, execute) {
     inputSchema: { type: "object", additionalProperties: false, required: Object.keys(fields), properties } });
 }
 
-export function registerActions(actions) {
+export function registerActions(registry) {
+  // Every action checks the visitor's permission in Settings before it runs.
+  const actions = { register: (action) => registry.register({ ...action,
+    execute: (args, ...rest) => blocked.has(action.name)
+      ? { ok: false, reason: "The visitor turned this off under Settings." }
+      : action.execute(args, ...rest) }) };
   actions.register({
     name: "calculate_income_tax",
     description: "Estimate Indian income tax for a resident individual, for both regimes. Changes nothing.",
