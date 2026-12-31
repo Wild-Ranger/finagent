@@ -4,11 +4,11 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FinAgent AI: EMI, SIP, interest and GST</title>
 <link rel="stylesheet" href="assistant.css"><link rel="stylesheet" href="styles.css">
-<script type="module" src="script.js"></script><script type="module" src="documents/upload.js"></script><script type="module" src="dashboard.js"></script><script type="module" src="site.js"></script>
+<script type="module" src="script.js"></script><script type="module" src="documents/upload.js"></script><script type="module" src="dashboard.js"></script><script type="module" src="report.js"></script><script type="module" src="site.js"></script>
 </head>
 <body>
 <header><span class="logo">F</span><strong>FinAgent AI</strong><span class="pill green">agentic edition</span><span class="pill" id="ai-state" role="status">Connecting the assistant…</span></header>
-<div class="shell"><nav class="side" aria-label="Sections"><a href="#dashboard">Dashboard</a><a href="#calculators">Calculators</a><a href="#insights">Insights</a><a href="#documents">Documents</a><a href="#assistant">Assistant</a></nav>
+<div class="shell"><nav class="side" aria-label="Sections"><a href="#dashboard">Dashboard</a><a href="#calculators">Calculators</a><a href="#insights">Insights</a><a href="#documents">Documents</a><a href="#reports">Reports</a><a href="#assistant">Assistant</a></nav>
 <main>
 <div class="hero" id="dashboard"><h1>Your money, <em>at a glance.</em></h1><p>Figures from the current calculator inputs. Change them and recalculate.</p></div>
 <div class="tiles"><div class="tile t0"><span>Loan EMI</span><strong id="tile-emi">–</strong></div><div class="tile t1"><span>SIP value</span><strong id="tile-sip">–</strong></div><div class="tile t2"><span>GST total</span><strong id="tile-gst">–</strong></div><div class="tile t3"><span>Income tax</span><strong id="tile-tax">–</strong></div></div>
@@ -66,6 +66,7 @@
 <p id="tax-error" role="alert"></p><div id="tax-result" hidden><p>Estimated tax <output id="tax-total"></output></p><p>Standard deduction <span id="tax-standardDeduction"></span><br>Taxable income <span id="tax-taxable"></span><br>Tax after rebate <span id="tax-slabTax"></span><br>Surcharge <span id="tax-surcharge"></span><br>Cess (4%) <span id="tax-cess"></span><br></p><p>In the <span id="tax-othername"></span> regime: <span id="tax-otherTotal"></span></p><p class="note" id="tax-law"></p><p class="note">For resident individuals. Excludes capital gains and other special-rate income, TDS, interest and late fees. Not tax advice.</p></div></div>
 </section>
 <div id="insights" class="charts"><section class="card"><h2>Loan repayment</h2><div id="chart-loan"></div></section><section class="card"><h2>Investment growth</h2><div id="chart-sip"></div></section><section class="card"><h2>GST breakdown</h2><div id="chart-gst"></div></section><section class="card"><h2>Monthly spending</h2><div id="chart-spend">Upload a transaction CSV to see monthly spending.</div></section></div>
+<section id="reports" class="card"><h2>Reports</h2><p>Calculator results and any uploaded figures.</p><div class="samples"><button type="button" id="export-csv">Download CSV</button><button type="button" id="export-pdf">Save as PDF</button></div></section>
 <section id="documents" class="card upload"><h2>Quick upload</h2>
 <p>Read a loan statement, GST invoice or transaction CSV. The file is read in your browser and isn't uploaded.</p>
 <label>PDF or CSV, up to 5 MB<input id="doc-file" type="file" accept=".pdf,.csv"></label>
@@ -99,5 +100,6 @@ const showState = () => {
 };
 for (const el of [app, line]) new MutationObserver(showState).observe(el, { subtree: true, childList: true, characterData: true, attributes: true });
 </script>
+<div id="report"></div>
 </body>
 </html>

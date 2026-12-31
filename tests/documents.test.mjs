@@ -11,3 +11,8 @@ test("document figures skip identifiers", () => {
   const r = findFields("Name: A Person\nLoan Account No 123456789012\nLoan Amount: Rs. 5,00,000\nRate of Interest 9.5 %\nCGST @ 9% 900.00");
   assert.deepEqual(r.fields, { loanAmount: 500000, interestRatePercent: 9.5, cgst: 900 });
 });
+
+test("unusual payments skip regular amounts", () => {
+  const csv = "Date,Debit\n" + [100, 100, 100, 900, 900, 900, 100, 100, 100, 5000].map((a, i) => `0${(i % 9) + 1}/11/2026,${a}`).join("\n");
+  assert.deepEqual(summariseCsv(csv).unusual.map((u) => u.amount), [5000]);
+});

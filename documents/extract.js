@@ -37,7 +37,7 @@ export function summariseCsv(text) {
   if (start < 0) return { ok: false, reason: "No debit, credit or amount column was found." };
   const head = rows[start];
   const col = { date: has(head, /date/i), out: has(head, /^(debit|withdraw)/i), in: has(head, /^(credit|deposit)/i), amount: has(head, /amount/i), type: has(head, /^(type|dr ?\/ ?cr|cr ?\/ ?dr)$/i) };
-  const months = {}, debits = [];
+  const months = {}, debits = [], dated = [];
   let moneyIn = 0, moneyOut = 0, counted = 0;
   for (const row of rows.slice(start + 1)) {
     let cin = 0, cout = 0;
@@ -53,6 +53,7 @@ export function summariseCsv(text) {
     counted++; moneyIn += cin; moneyOut += cout;
     if (cout) debits.push(cout);
     const key = monthOf(row[col.date]);
+    if (cout) dated.push({ month: key, amount: cout });
     if (key) {
       months[key] ??= { in: 0, out: 0 };
       months[key].in = round(months[key].in + cin);
@@ -60,7 +61,11 @@ export function summariseCsv(text) {
     }
   }
   if (!counted) return { ok: false, reason: "No transaction amounts were found." };
-  return { ok: true, kind: "transactions", transactions: counted, moneyIn: round(moneyIn), moneyOut: round(moneyOut), largestPayments: debits.sort((a, b) => b - a).slice(0, 5), months };
+  // Unusual: over twice the typical (median) payment and not a regular amount (seen under 3 times).
+  const sorted = [...debits].sort((a, b) => a - b);
+  const typical = sorted.length ? (sorted[(sorted.length - 1) >> 1] + sorted[sorted.length >> 1]) / 2 : 0;
+  const unusual = sorted.length < 5 ? [] : dated.filter((d) => d.amount > 2 * typical && debits.filter((a) => a === d.amount).length < 3).slice(0, 20);
+  return { ok: true, kind: "transactions", typicalPayment: round(typical), unusual, transactions: counted, moneyIn: round(moneyIn), moneyOut: round(moneyOut), largestPayments: debits.sort((a, b) => b - a).slice(0, 5), months };
 }
 
 const LABELS = {
