@@ -5,7 +5,7 @@
       "name": "financial",
       "front_man": "front_man",
       "hocon": "./financial.network.json",
-      "description": "Calculate loan EMIs, SIP growth and compound interest.",
+      "description": "Calculate EMIs, SIPs, compound interest, GST and income tax.",
       "tags": [
         "agentified-website"
       ],
@@ -70,7 +70,10 @@
     "agentTools": [
       "calculate_emi",
       "calculate_sip",
-      "calculate_compound_interest"
+      "calculate_compound_interest",
+      "get_document_summary",
+      "calculate_gst",
+      "calculate_income_tax"
     ]
   }
 }

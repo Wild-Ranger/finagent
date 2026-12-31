@@ -42,3 +42,5 @@ a{color:var(--green)}
 .tabs button[aria-pressed="true"]{background:var(--green);color:#fff}
 main form select{font:inherit;padding:.6rem;border:1px solid var(--line);border-radius:8px;background:var(--card)}
 .note{color:var(--muted);font-size:.85rem}
+#doc-output{font-size:.85rem;background:var(--bg);padding:.75rem;border-radius:8px}
+.check{display:flex;gap:.5rem;margin:.75rem 0}

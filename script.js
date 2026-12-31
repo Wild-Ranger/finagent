@@ -49,3 +49,27 @@ for (const tab of document.querySelectorAll("[data-tab]")) {
     }
   });
 }
+
+import { calculateGst } from "./calculators/gst.js";
+
+$("#gst-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const result = calculateGst({ amount: Number($("#gst-amount").value), rate: Number($("#gst-rate").value), mode: $("#gst-mode").value, supply: $("#gst-supply").value });
+  $("#gst-error").textContent = result.ok ? "" : result.reason;
+  $("#gst-result").hidden = !result.ok;
+  if (result.ok) for (const key of ["total", "taxable", "cgst", "sgst", "igst", "gst"]) $(`#gst-${key}`).textContent = money(result[key]);
+});
+
+import { calculateTax } from "./calculators/tax.js";
+
+$("#tax-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const r = calculateTax({ year: $("#tax-year").value, regime: $("#tax-regime").value, age: $("#tax-age").value,
+    salary: Number($("#tax-salary").value), otherIncome: Number($("#tax-other").value), deductions: Number($("#tax-deductions").value) });
+  $("#tax-error").textContent = r.ok ? "" : r.reason;
+  $("#tax-result").hidden = !r.ok;
+  if (!r.ok) return;
+  for (const key of ["total", "standardDeduction", "taxable", "slabTax", "surcharge", "cess", "otherTotal"]) $(`#tax-${key}`).textContent = money(r[key]);
+  $("#tax-law").textContent = `${r.label}, ${r.act}. New regime: ${r.newRegime}. Rebate: ${r.rebate}.`;
+  $("#tax-othername").textContent = r.otherRegime;
+});

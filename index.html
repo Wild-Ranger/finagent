@@ -2,21 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FinAgent AI: EMI, SIP and compound interest</title>
+<title>FinAgent AI: EMI, SIP, interest and GST</title>
 <link rel="stylesheet" href="assistant.css"><link rel="stylesheet" href="styles.css">
-<script type="module" src="script.js"></script><script type="module" src="site.js"></script>
+<script type="module" src="script.js"></script><script type="module" src="documents/upload.js"></script><script type="module" src="site.js"></script>
 </head>
 <body>
 <header><span class="logo">F</span><strong>FinAgent AI</strong><span class="pill green">agentic edition</span><span class="pill" id="ai-state" role="status">Connecting the assistant…</span></header>
 <main>
 <div class="hero">
 <h1>Money sums you can check, <em>before you commit.</em></h1>
-<p>Work out loan EMIs, SIP growth and compound interest. The calculators run in your browser. If you use the assistant, your messages and its results go to the AI provider you choose.</p>
+<p>Work out loan EMIs, SIP growth, compound interest, GST and income tax. The calculators run in your browser. If you use the assistant, your messages and its results go to the AI provider you choose.</p>
 </div>
 <div class="workspace">
 <section class="card" aria-labelledby="calc-heading">
 <h2 id="calc-heading">Your numbers</h2>
-<div class="tabs"><button type="button" data-tab="emi" aria-pressed="true">EMI</button><button type="button" data-tab="sip" aria-pressed="false">SIP</button><button type="button" data-tab="ci" aria-pressed="false">Compound interest</button></div>
+<div class="tabs"><button type="button" data-tab="emi" aria-pressed="true">EMI</button><button type="button" data-tab="sip" aria-pressed="false">SIP</button><button type="button" data-tab="ci" aria-pressed="false">Compound interest</button><button type="button" data-tab="gst" aria-pressed="false">GST</button><button type="button" data-tab="tax" aria-pressed="false">Income tax</button><button type="button" data-tab="doc" aria-pressed="false">Upload PDF / CSV</button></div>
 <div id="panel-emi">
 <form id="emi-form" novalidate>
 <label>Loan amount (₹)<input id="principal" type="number" inputmode="decimal" value="1000000"></label>
@@ -49,10 +49,34 @@
 <label>Compounded<select id="ci-times"><option value="1">Yearly</option><option value="2">Half-yearly</option><option value="4">Quarterly</option><option value="12">Monthly</option><option value="365">Daily</option></select></label>
 <button class="primary">Calculate interest</button></form>
 <p id="ci-error" role="alert"></p><div id="ci-result" hidden><p>Final amount <output id="ci-amount"></output></p><p>Interest earned <span id="ci-interest"></span></p></div></div>
+<div id="panel-gst" hidden><form id="gst-form" novalidate>
+<label>Amount (₹)<input id="gst-amount" type="number" step="any" value="10000"></label>
+<label>GST rate (%)<input id="gst-rate" type="number" step="any" value="18"></label>
+<label>The amount<select id="gst-mode"><option value="exclusive">Excludes GST</option><option value="inclusive">Includes GST</option></select></label>
+<label>Supply<select id="gst-supply"><option value="intra">Within one state (CGST + SGST)</option><option value="inter">Between states (IGST)</option></select></label>
+<button class="primary">Calculate GST</button></form>
+<p id="gst-error" role="alert"></p><div id="gst-result" hidden><p>Invoice total <output id="gst-total"></output></p><p>Taxable amount <span id="gst-taxable"></span><br>CGST <span id="gst-cgst"></span><br>SGST <span id="gst-sgst"></span><br>IGST <span id="gst-igst"></span><br>Total GST <span id="gst-gst"></span><br></p><p class="note">Check the rate that applies to your goods or service.</p></div></div>
+<div id="panel-tax" hidden><form id="tax-form" novalidate>
+<label>Year<select id="tax-year"><option value="2026-27">Tax Year 2026-27</option><option value="2025-26">FY 2025-26</option></select></label>
+<label>Regime<select id="tax-regime"><option value="new">New (default)</option><option value="old">Old</option></select></label>
+<label>Age (matters in the old regime)<select id="tax-age"><option value="below60">Below 60</option><option value="senior">60 to 79</option><option value="superSenior">80 or above</option></select></label>
+<label>Yearly salary or pension (₹)<input id="tax-salary" type="number" step="any" value="1500000"></label>
+<label>Other income taxed at slab rates (₹)<input id="tax-other" type="number" step="any" value="0"></label>
+<label>Deductions, old regime only, excluding standard deduction (₹)<input id="tax-deductions" type="number" step="any" value="0"></label>
+<button class="primary">Estimate tax</button></form>
+<p id="tax-error" role="alert"></p><div id="tax-result" hidden><p>Estimated tax <output id="tax-total"></output></p><p>Standard deduction <span id="tax-standardDeduction"></span><br>Taxable income <span id="tax-taxable"></span><br>Tax after rebate <span id="tax-slabTax"></span><br>Surcharge <span id="tax-surcharge"></span><br>Cess (4%) <span id="tax-cess"></span><br></p><p>In the <span id="tax-othername"></span> regime: <span id="tax-otherTotal"></span></p><p class="note" id="tax-law"></p><p class="note">For resident individuals. Excludes capital gains and other special-rate income, TDS, interest and late fees. Not tax advice.</p></div></div>
+<div id="panel-doc" hidden>
+<p>Read a loan statement, GST invoice or transaction CSV. The file is read in your browser and isn't uploaded.</p>
+<label>PDF or CSV, up to 5 MB<input id="doc-file" type="file" accept=".pdf,.csv"></label>
+<p id="doc-error" role="alert"></p>
+<div id="doc-result" hidden><h3>Figures found</h3><p class="note">Check these against your document.</p><pre id="doc-output" class="scroll"></pre>
+<label class="check"><input id="doc-share" type="checkbox"> Let the assistant read these figures. They go to your AI provider when you ask about them.</label>
+<button type="button" id="doc-clear" class="primary">Clear document</button></div>
+</div>
 </section>
 <section id="assistant" class="assistant card" aria-labelledby="assistant-heading">
 <h2 id="assistant-heading">Ask FinAgent</h2>
-<p>Ask about an EMI, a SIP or compound interest. Don't type account numbers, PAN or Aadhaar.</p>
+<p>Ask about an EMI, a SIP, interest or GST. Don't type account numbers, PAN or Aadhaar.</p>
 <p id="assistant-status" role="status">Connecting the assistant… The calculators work without it.</p>
 <div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><details class="agents" open><summary>Agents working for you</summary><div data-ns-slot="agents"></div></details></div><div data-ns-slot="settings"></div></div>
 </section>
